@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Agar ads na dikhein to is CSP line ko hata kar test karo -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.googleadservices.com; style-src 'unsafe-inline'; img-src data: blob: https:; media-src blob:; frame-src https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net; connect-src https://api.imgbb.com https://api.cloudinary.com https://safebrowsing.googleapis.com https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google">
+<title>QR Fun - Free Colorful QR Code Generator &amp; Scanner</title>
+<meta name="description" content="Make colorful QR codes for text, links, Wi-Fi, WhatsApp and UPI. Scan QR codes and play a fun game. Free.">
+<meta name="theme-color" content="#7c3aed">
+<!-- APNA AdSense publisher ID yahan daalo (ca-pub-XXXXXXXXXXXXXXXX) -->
+<meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#1e1b4b;padding-top:env(safe-area-inset-top,0)}
+.w{max-width:540px;margin:0 auto;padding:12px 12px 50px}
+h1{text-align:center;font-size:2rem;margin:10px 0 4px;text-shadow:0 0 18px #fff8}
+.sub{text-align:center;opacity:.85;margin:0 0 8px;font-size:.9rem}
+.c{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:14px;margin:12px 0}
+input,textarea,select{width:100%;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px;font-size:1rem;background:rgba(0,0,0,.28);color:#fff;margin-top:6px}
+select option{color:#111}
+::placeholder{color:#ffffffaa}
+button{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-size:1rem;font-weight:700;margin:8px 8px 0 0;cursor:pointer;box-shadow:0 4px 14px #0004}
+button.s{background:rgba(255,255,255,.22);box-shadow:none}
+.tabs{display:flex;gap:6px;overflow-x:auto}.tabs button{flex:1;margin:0;white-space:nowrap;padding:10px 8px;font-size:.9rem}
+.m{opacity:.8;font-size:.85rem}
+.pg{display:none}.pg.on{display:block}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+input[type=color]{padding:2px;height:42px}
+input[type=file]{padding:8px}
+#out{display:flex;justify-content:center;padding:10px}
+#out canvas{max-width:100%;border-radius:12px;box-shadow:0 6px 24px #0006}
+#cv{width:100%;border-radius:12px;display:none;margin-top:8px}
+.ad{border:1px dashed rgba(255,255,255,.4);border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:70px;margin:12px 0;font-size:.8rem;opacity:.8}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:.85rem;word-break:break-all}
+.hr button{margin:0;padding:6px 12px}
+#gb{position:relative;height:300px;border:2px solid rgba(255,255,255,.4);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.3);touch-action:manipulation;user-select:none;-webkit-user-select:none;margin-top:8px}
+#star{position:absolute;font-size:2.3rem;line-height:48px;width:48px;height:48px;text-align:center;display:none;cursor:pointer;will-change:transform}
+#star.in{animation:pi .18s ease-out}
+@keyframes pi{from{transform:scale(.3);opacity:.2}to{transform:scale(1);opacity:1}}
+.pp{position:absolute;pointer-events:none;font-weight:800;font-size:1.3rem;animation:fl .6s ease-out forwards}
+@keyframes fl{to{transform:translateY(-40px);opacity:0}}
+#gov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(0,0,0,.45);text-align:center;padding:10px;font-size:1.15rem}
+.gs{display:flex;justify-content:space-between;gap:6px;font-size:.95rem}
+#tb{height:6px;background:rgba(255,255,255,.2);border-radius:4px;margin:8px 0;overflow:hidden}#tbi{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#ec4899)}
+.ad ins{width:100%}
+body::before{content:"";position:fixed;left:0;top:0;width:100%;height:300%;z-index:-1;background:linear-gradient(180deg,#1e1b4b,#7c3aed,#db2777,#f59e0b,#db2777,#7c3aed,#1e1b4b);animation:bgm 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes bgm{to{transform:translateY(-66.6%)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+h2{font-size:1.2rem;margin:0 0 6px}h3{font-size:1rem;margin:14px 0 4px}.t{line-height:1.55;opacity:.93;font-size:.92rem;margin:4px 0}.sub a{color:#fff}
+.ad[data-ad]{display:none}
+#mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}#mg button{margin:0;aspect-ratio:1;font-size:2rem;padding:0;background:rgba(255,255,255,.25);box-shadow:none}#mg button.f{background:#fff}#mg button.d{background:#22c55e88}
+.sd{display:flex;justify-content:center;gap:8px}.sd button{margin:0;flex:1}
+</style></head><body><div class="w">
+<h1>&#10024; QR Fun</h1><p class="sub">Make QR codes for anything. Colorful, fast and free.</p>
+
+<div class="c" id="login"><b id="at">Log in</b>
+<p class="m">Your account stays on this device. You log in once and stay logged in.</p>
+<input id="ui" maxlength="20" placeholder="Username (letters, numbers, _)" autocomplete="username">
+<input id="pw" type="password" placeholder="Password (min 6 characters)" autocomplete="current-password">
+<input id="pw2" type="password" placeholder="Type the password again" style="display:none" autocomplete="new-password">
+<button id="lb">Log in</button><button class="s" id="sw">New here? Register</button><button class="s" id="gst">Try as guest</button><p class="m" id="le"></p></div>
+
+<div id="app" style="display:none">
+<div class="c row" style="justify-content:space-between"><span>Hi, <b id="un"></b> &nbsp;&#129689; <b id="coins">0</b></span><button class="s" id="wad" style="margin:0;flex:none">&#9654; Ad +2</button><button class="s" id="lo" style="margin:0;flex:none">Log out</button></div>
+<div class="tabs"><button data-p="qr">QR Maker</button><button class="s" data-p="up">Image / Video</button><button class="s" data-p="sc">Scan QR</button><button class="s" data-p="ds">&#127912; Design</button><button class="s" data-p="gm">&#127918; Game</button></div>
+<div class="ad" data-ad>Advertisement</div>
+
+<div class="pg on" id="p-qr">
+<div class="c"><b>1. What is it for?</b>
+<select id="ty"><option value="text">Text</option><option value="link">Website link</option><option value="wifi">Wi-Fi</option><option value="whatsapp">WhatsApp chat</option><option value="phone">Phone number</option><option value="email">Email</option><option value="upi">UPI payment</option></select>
+<div id="fields"></div></div>
+<div class="c"><b>2. Style it</b>
+<p class="m">Quick color themes</p><div id="pre"></div><p class="m">Colors (QR, background)</p><div class="row"><input type="color" id="c1" value="#000000"><input type="color" id="c2" value="#ffffff"></div>
+<div class="row"><div><p class="m">Size</p><select id="sz"><option value="200">Small</option><option value="260" selected>Medium</option><option value="340">Large</option></select></div>
+<div><p class="m">Strength</p><select id="ec"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">High</option><option value="H">Max</option></select></div></div>
+<p class="m">Text under the QR (optional)</p><input id="cap" maxlength="40" placeholder="Example: Scan me!">
+<div class="row"><div><p class="m">Text size</p><select id="cs"><option value="16">Small</option><option value="22" selected>Medium</option><option value="30">Big</option></select></div><div><p class="m">Text color</p><input type="color" id="cc" value="#000000"></div></div>
+<p class="m">Logo in the middle (optional)</p><input type="file" id="lg" accept="image/*"></div>
+<div class="c"><button id="g">&#10024; Create QR (1 &#129689;)</button><button class="s" id="clr">Clear</button><p class="m" id="qm"></p>
+<div id="out"></div><div style="text-align:center"><button id="d" style="display:none">Download image</button><button class="s" id="shb" style="display:none">Share</button></div></div>
+<div class="c"><b>Recent QR codes</b><div id="hl"></div></div></div>
+
+<div class="pg" id="p-up">
+<div class="c"><b>QR from an image</b><p class="m">Your image is uploaded and its link becomes a QR code.</p><input type="file" id="if" accept="image/*"><img id="ipv" alt="" style="display:none;max-width:100%;max-height:200px;border-radius:12px;margin-top:8px"><button id="iu">Upload and make QR</button><p class="m" id="is"></p></div>
+<div class="c"><b>QR from a video</b><p class="m">Your video is uploaded and its link becomes a QR code.</p><input type="file" id="vf" accept="video/*"><button id="vu">Upload and make QR</button><p class="m" id="vs"></p></div></div>
+
+<div class="pg" id="p-sc"><div class="c"><b>Scan a QR code</b>
+<p class="m">Use your camera, or pick a photo that has a QR code in it.</p>
+<button id="cam">&#128247; Open camera</button><button class="s" id="stopc" style="display:none">Stop camera</button>
+<video id="cv" playsinline muted></video>
+<p class="m" style="margin-top:10px">Or choose a photo</p><input type="file" id="scf" accept="image/*">
+<div id="scres" style="display:none;margin-top:12px"><div id="sv"></div><b>Result</b><p id="scr" style="word-break:break-all"></p><button id="sopen" style="display:none">Open link</button><button class="s" id="scopy">Copy</button></div></div></div>
+
+<div class="pg" id="p-ds">
+<div class="c"><b>&#127912; Custom QR designer</b>
+<p class="m">Make QR codes in fun styles and shapes, like an Instagram style QR.</p>
+<textarea id="ct" style="min-height:70px" placeholder="Type a text or link..."></textarea>
+<div class="row"><div><p class="m">Dot style</p><select id="cd"><option value="sq">Squares</option><option value="rd">Round dots</option><option value="rs" selected>Soft squares</option><option value="dm">Diamonds</option><option value="mc">Minecraft blocks</option></select></div>
+<div><p class="m">Colors</p><select id="cg"><option value="auto">Auto (match my link)</option><option value="red">Red love</option><option value="rainbow">Rainbow</option><option value="ocean">Ocean</option><option value="sunset">Sunset</option><option value="solid">One color</option></select></div></div>
+<div class="row"><div><p class="m">Frame shape</p><select id="cf"><option value="auto">Auto (match my link)</option><option value="heart">Heart</option><option value="circle">Circle</option><option value="round">Rounded square</option><option value="mc">Minecraft world</option><option value="none">No frame</option></select></div>
+<div><p class="m">Center icon</p><select id="ci"><option value="auto">Auto (match my link)</option><option value="youtube">YouTube</option><option value="whatsapp">WhatsApp</option><option value="facebook">Facebook</option><option value="telegram">Telegram</option><option value="x">X</option><option value="spotify">Spotify</option><option value="steve">Minecraft Steve face</option><option value="photo">My photo (Minecraft pixels)</option><option value="photoh">My photo + Steve hair</option><option value="heart">Heart</option><option value="star">Star</option><option value="none">None</option></select></div></div>
+<p class="m">Your photo for the Minecraft center (optional)</p><input type="file" id="cph" accept="image/*">
+<p class="m">Color for "One color"</p><input type="color" id="cs1" value="#7c3aed">
+<button id="cb">&#10024; Create custom QR (1 &#129689;)</button><p class="m" id="cm"></p>
+<div id="cout" style="display:flex;justify-content:center;padding:10px"></div>
+<div style="text-align:center"><button id="cdl" style="display:none">Download image</button><button class="s" id="cshb" style="display:none">Share</button></div>
+<p class="m">Tip: after creating, scan it once with the Scan tab to check that it works.</p></div>
+</div>
+<div class="pg" id="p-gm">
+<div class="c" id="stats"></div>
+<div class="row" id="gsw"><button data-g="star">&#11088; Stars</button><button class="s" data-g="mem">&#129504; Memory</button><button class="s" data-g="snk">&#128013; Snake</button></div>
+<div class="c" id="g-star"><b>&#11088; Catch the star</b>
+<p class="m">&#11088; +1 &middot; &#127775; +5 &middot; &#9201; +3 sec &middot; &#128163; -3. Every 5 hits in a row = bonus. It gets faster as you score!</p>
+<div class="gs"><span>Score <b id="sc">0</b></span><span>Best <b id="best">0</b></span><span>Combo <b id="cb2">0</b></span><span>&#9201; <b id="tm">20</b></span></div>
+<div id="tb"><i id="tbi"></i></div>
+<select id="df"><option value="1100">Easy</option><option value="800" selected>Normal</option><option value="550">Hard</option></select>
+<div id="gb"><div id="star"></div><div id="gov"><b id="gm">Catch as many as you can in 20 seconds!</b><button id="start">&#9654; Start</button></div></div></div>
+<div class="c" id="g-mem" style="display:none"><b>&#129504; Memory Match</b><p class="m">Find all 8 pairs in as few moves as you can.</p><div class="gs"><span>Moves <b id="mm">0</b></span><span>Pairs <b id="mp">0</b>/8</span><span>Best <b id="mb2">-</b></span></div><div id="mg"></div><button id="mnew">New game</button></div>
+<div class="c" id="g-snk" style="display:none"><b>&#128013; Snake</b><p class="m">Eat the apples, do not hit the wall or yourself. Swipe or use the arrows.</p><div class="gs"><span>Score <b id="sns">0</b></span><span>Best <b id="snb">0</b></span></div><canvas id="snc" width="300" height="300" style="width:100%;max-width:300px;display:block;margin:8px auto;border-radius:12px;touch-action:none;background:#1e1b4b"></canvas><div class="sd"><button class="s" data-d="-1,0">&#11013;&#65039;</button><button class="s" data-d="0,-1">&#11014;&#65039;</button><button class="s" data-d="0,1">&#11015;&#65039;</button><button class="s" data-d="1,0">&#10145;&#65039;</button></div><button id="snst">&#9654; Start</button><p class="m" id="snm"></p></div></div>
+<div class="ad" data-ad>Advertisement</div>
+</div>
+<div class="c"><h2>What is QR Fun?</h2><p class="t">QR Fun is a free online tool to create, style and scan QR codes. Everything runs in your browser, so your codes are made instantly and your account data stays on your own device.</p>
+<h3>What you can do</h3><p class="t">&bull; Make QR codes for text, website links, Wi-Fi, WhatsApp, phone numbers, email and UPI payments<br>&bull; Turn a photo or a short video into a shareable QR link<br>&bull; Design colorful QR codes with hearts, circles and brand icons<br>&bull; Scan any QR code with your camera and get an instant safety check<br>&bull; Play three free games: Catch the star, Memory Match and Snake</p>
+<h3>How to make a QR code</h3><p class="t">1. Choose what the QR is for. 2. Fill in the details. 3. Pick colors, size and an optional logo. 4. Tap Create, then download or share the image. Always scan your QR once before you print it, and keep strong contrast between the dots and the background.</p>
+<h3>How the safety check works</h3><p class="t">When you scan a QR code, QR Fun reads the address and looks for common scam signs: short links that hide the real site, raw IP addresses, look-alike letters, fake brand names, app downloads and unusual website endings. It shows a clear green, yellow or red result before you open anything. It is a quick helper, not a guarantee, so stay careful with links from strangers.</p>
+<h3>Questions</h3><p class="t"><b>Is it free?</b> Yes. Coins let you create QR codes and you can earn more by watching an ad.</p><p class="t"><b>Do I need an account?</b> No. You can try it as a guest. An account just keeps your history and scores on your device.</p><p class="t"><b>Do QR codes expire?</b> Codes made here are static, so they never expire. Photo and video links depend on the hosting service that stores the file.</p><p class="t"><b>Is UPI safe?</b> A UPI QR is for paying. You never need to scan a QR or enter your PIN to receive money.</p>
+<div class="ad" data-ad>Advertisement</div></div>
+<p class="sub" style="margin-top:20px"><a href="about.html">About</a> &middot; <a href="guides.html">Guides</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="contact.html">Contact</a></p>
+<div id="adm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:60;padding:20px;overflow:auto"><div class="c" style="max-width:420px;margin:40px auto;background:#2a1a5e;text-align:center"><b>Watch the ad, get &#129689; 2 coins</b><div class="ad" id="adbox" style="min-height:250px">Ad loads here</div><p class="m" id="adt"></p><button id="adc" disabled>Claim coins</button><button class="s" id="adx">Close</button></div></div>
+<div id="mod" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;padding:20px;overflow:auto"><div class="c" style="max-width:480px;margin:40px auto;background:#2a1a5e"><b id="mt"></b><p id="mb" style="white-space:pre-wrap"></p><button id="mcl">Close</button></div></div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},user='',hist=[],logoImg=null;
+var CLOUD='xswuy2zl',PRESET='yhisgtiq',KEY='8aae41d6d5d0dba8f5b7e3b6f9b66337';
+function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var OK=/^[A-Za-z0-9_]{3,20}$/;
+function enter(){$('login').style.display='none';$('app').style.display='block';$('un').textContent=user;$('best').textContent=+ls('best_'+user+'_800')||0;
+ try{hist=JSON.parse(ls('h_'+user)||'[]')}catch(e){hist=[]}rh();buildFields();renderStats();initCoins();if(!window._ad){window._ad=1;document.querySelectorAll(".ad[data-ad]").forEach(loadAd)}}
+var reg=false;
+$('sw').onclick=function(){reg=!reg;$('pw2').style.display=reg?'block':'none';$('at').textContent=reg?'Create account':'Log in';$('lb').textContent=reg?'Register':'Log in';$('sw').textContent=reg?'I already have an account':'New here? Register';$('le').textContent=''};
+function b64(a){return btoa(String.fromCharCode.apply(null,a))}
+async function hash(pw,salt){var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ var b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},k,256);return b64(new Uint8Array(b))}
+$('lb').onclick=async function(){var v=$('ui').value.trim(),p=$('pw').value,e=$('le');
+ if(!OK.test(v)){e.textContent='Username: 3-20 letters, numbers or _';return}
+ if(p.length<6){e.textContent='Password must be at least 6 characters';return}
+ if(!(window.crypto&&crypto.subtle)){e.textContent='Please open this page with https';return}
+ var key='acc_'+v.toLowerCase(),a=null;try{a=JSON.parse(ls(key)||'null')}catch(x){}
+ try{
+  if(reg){if(a){e.textContent='This username is already taken';return}
+   if(p!==$('pw2').value){e.textContent='Passwords do not match';return}
+   var salt=crypto.getRandomValues(new Uint8Array(16));sv(key,JSON.stringify({n:v,s:b64(salt),h:await hash(p,salt)}));user=v}
+  else{if(!a){e.textContent='No account found. Please register first';return}
+   var sl=Uint8Array.from(atob(a.s),function(c){return c.charCodeAt(0)});
+   if(await hash(p,sl)!==a.h){e.textContent='Wrong password';return}user=a.n}
+  sv('user',user);$('pw').value='';$('pw2').value='';e.textContent='';enter()}
+ catch(x){e.textContent='Something went wrong. Please try again'}};
+$('lo').onclick=function(){sv('user','');location.reload()};
+function go(n){if(n!=='sc'&&typeof stopCam==='function')stopCam();if(n!=='gm'&&typeof stopGame==='function')stopGame();['qr','up','sc','ds','gm'].forEach(function(x){$('p-'+x).classList.toggle('on',x===n)});document.querySelectorAll('.tabs button').forEach(function(b){b.className=b.dataset.p===n?'':'s'})}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){go(b.dataset.p)}});
+var TY={text:['Type your text here...'],link:['Website link (example: google.com)'],wifi:['Wi-Fi name','Wi-Fi password','Security: WPA, WEP or nopass (default WPA)'],whatsapp:['Phone number with country code','Message (optional)'],phone:['Phone number'],email:['Email address','Subject (optional)','Message (optional)'],upi:['UPI ID (example: name@upi)','Payee name','Amount (optional)']};
+function buildFields(){var b=$('fields'),ph=TY[$('ty').value];b.innerHTML='';
+ ph.forEach(function(p,i){var e=document.createElement($('ty').value==='text'?'textarea':'input');e.id='f'+i;e.placeholder=p;if(e.tagName==='TEXTAREA')e.style.minHeight='90px';b.append(e)})}
+$('ty').onchange=buildFields;
+function payload(){var v=[0,1,2].map(function(i){var e=$('f'+i);return e?e.value.trim():''}),ty=$('ty').value;
+ if(ty==='text')return v[0];
+ if(ty==='link')return v[0]&&!/^[a-z][a-z0-9+.-]*:/i.test(v[0])?'https://'+v[0]:v[0];
+ if(ty==='wifi'){if(!v[0])return '';var e=function(s){return s.replace(/([\\;,:"])/g,'\\$1')};return 'WIFI:T:'+(v[2]||'WPA')+';S:'+e(v[0])+';P:'+e(v[1])+';;'}
+ if(ty==='whatsapp'){var n=v[0].replace(/\D/g,'');return n?'https://wa.me/'+n+(v[1]?'?text='+encodeURIComponent(v[1]):''):''}
+ if(ty==='phone')return v[0]?'tel:'+v[0].replace(/[^\d+]/g,''):'';
+ if(ty==='email')return v[0]?'mailto:'+v[0]+'?subject='+encodeURIComponent(v[1])+'&body='+encodeURIComponent(v[2]):'';
+ if(ty==='upi')return v[0]?'upi://pay?pa='+encodeURIComponent(v[0])+'&pn='+encodeURIComponent(v[1])+(v[2]?'&am='+encodeURIComponent(v[2]):'')+'&cu=INR':'';
+ return ''}
+$('lg').onchange=function(){var f=this.files[0];logoImg=null;if(!f)return;var im=new Image();im.onload=function(){logoImg=im};im.src=URL.createObjectURL(f)};
+function make(txt){var m=$('qm');m.textContent='';
+ if(!txt){m.textContent='Please fill in the details first';return}if(!hasCoin(m))return;
+ try{var tmp=document.createElement('div'),z=+$('sz').value,lvl=logoImg?'H':$('ec').value;
+  new QRCode(tmp,{text:txt,width:z,height:z,colorDark:$('c1').value,colorLight:$('c2').value,correctLevel:QRCode.CorrectLevel[lvl]});
+  var qc=tmp.querySelector('canvas'),pad=24,cap=$('cap').value.trim(),cs=+$('cs').value,capH=cap?cs+22:0;
+  var c=document.createElement('canvas');c.width=z+pad*2;c.height=z+pad*2+capH;var x=c.getContext('2d');
+  x.fillStyle=$('c2').value;x.fillRect(0,0,c.width,c.height);x.drawImage(qc,pad,pad,z,z);
+  if(logoImg){var s=z*.22,p=s*.15;x.fillStyle=$('c2').value;x.fillRect(c.width/2-s/2-p,pad+z/2-s/2-p,s+2*p,s+2*p);x.drawImage(logoImg,c.width/2-s/2,pad+z/2-s/2,s,s)}
+  if(cap){x.fillStyle=$('cc').value;x.font='700 '+cs+'px sans-serif';x.textAlign='center';x.textBaseline='top';x.fillText(cap,c.width/2,z+pad*2-4,c.width-20)}
+  $('out').innerHTML='';$('out').append(c);$('d').style.display='inline-block';$('shb').style.display='inline-block';addHist(txt)}
+ catch(e){m.textContent='This is too long for a QR code. Please shorten it.'}}
+$('g').onclick=function(){make(payload())};
+$('clr').onclick=function(){buildFields();$('out').innerHTML='';$('d').style.display='none';$('qm').textContent=''};
+function shareCanvas(c){if(!c)return;c.toBlob(function(b){var f=new File([b],'qr-code.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Made with QR Fun'}).catch(function(){})}else{alert('Sharing is not supported on this device. Please use Download.')}})}
+$('shb').onclick=function(){shareCanvas($('out').querySelector('canvas'))};
+$('cshb').onclick=function(){shareCanvas($('cout').querySelector('canvas'))};
+var TXT={abt:['About','QR Fun lets you make QR codes for text, links, Wi-Fi, WhatsApp, UPI and more, scan QR codes with your camera, design fun custom QR codes, and play a small game. It is free to use.'],prv:['Privacy','There is no server that stores your data. Your account, history and scores are saved only in your own browser.\n\nWhen you make a QR from an image or video, that file is uploaded to a third-party host (imgbb for images, Cloudinary for videos) to create a public link. QR codes you create are never posted anywhere else.\n\nThis site shows ads from Google AdSense, which may use cookies. A scanned link may be checked with Google Safe Browsing. Coins are saved only in your browser.']};
+$('mcl').onclick=function(){$('mod').style.display='none'};
+$('d').onclick=function(){var c=$('out').querySelector('canvas');if(!c)return;var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-code.png';a.click()};
+function bump(){setCoins(getCoins()-1);var n=(+ls('n_'+user)||0)+1;sv('n_'+user,n);renderStats()}
+function renderStats(){var n=+ls('n_'+user)||0,bs=+ls('best_'+user+'_800')||0,b=$('stats');
+ var bd=[[n>=1,'First QR'],[n>=10,'QR Pro'],[n>=50,'QR Master'],[bs>=30,'Star Hunter'],[bs>=60,'Star Legend']].filter(function(x){return x[0]}).map(function(x){return x[1]});
+ b.innerHTML='';var h=document.createElement('b');h.textContent='\uD83C\uDFC5 Your stats';var p=document.createElement('p');p.className='m';
+ p.textContent='QR codes made: '+n+'   |   Best star score (Normal): '+bs;var q=document.createElement('p');q.textContent='Badges: '+(bd.length?bd.join(', '):'none yet. Make a QR or play the game!');b.append(h,p,q)}
+function addHist(t){bump();hist=hist.filter(function(x){return x!==t});hist.unshift(t);hist=hist.slice(0,8);sv('h_'+user,JSON.stringify(hist));rh()}
+function rh(){var b=$('hl');b.innerHTML='';if(!hist.length){b.textContent='Nothing yet';return}
+ hist.forEach(function(t){var r=document.createElement('div');r.className='hr';var s=document.createElement('span');s.textContent=t.length>45?t.slice(0,45)+'...':t;
+  var u=document.createElement('button');u.textContent='Use';u.onclick=function(){$('ty').value='text';buildFields();$('f0').value=t;go('qr');make(t)};r.append(s,u);b.append(r)})}
+function compress(f,mx){return new Promise(function(res){var im=new Image(),u=URL.createObjectURL(f);
+ im.onload=function(){var sc=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);res(b||f)},'image/jpeg',.8)};
+ im.onerror=function(){res(f)};im.src=u})}
+function xhrUp(url,fd,cb){return new Promise(function(res,rej){var x=new XMLHttpRequest();x.open('POST',url);
+ x.upload.onprogress=function(e){if(e.lengthComputable)cb(Math.round(e.loaded/e.total*100))};
+ x.onload=function(){try{res(JSON.parse(x.responseText))}catch(e){rej(e)}};x.onerror=rej;x.send(fd)})}
+async function up(kind){var f=$(kind==='video'?'vf':'if').files[0],s=$(kind==='video'?'vs':'is');
+ if(!f){s.textContent='Please choose a file first';return}var MX=kind==='video'?50:15;if(f.size>MX*1048576){s.textContent='File is too big (max '+MX+' MB)';return}if(!hasCoin(s))return;s.textContent='Preparing...';
+ try{var fd=new FormData(),cb=function(n){s.textContent='Uploading... '+n+'%'},url;
+  if(kind==='video'){fd.append('file',f);fd.append('upload_preset',PRESET);url=(await xhrUp('https://api.cloudinary.com/v1_1/'+CLOUD+'/video/upload',fd,cb)).secure_url}
+  else{fd.append('image',await compress(f,1280),'q.jpg');var j=await xhrUp('https://api.imgbb.com/1/upload?key='+KEY,fd,cb);url=j.success&&j.data.url}
+  if(!url)throw 0;s.textContent='Done!';$('ty').value='link';buildFields();$('f0').value=url;go('qr');make(url)}
+ catch(e){s.textContent='Upload failed. Please try again.'}}
+$('iu').onclick=function(){up('image')};$('vu').onclick=function(){up('video')};
+var stream=null,timer=null;
+var SB_KEY='';/* optional: Google Safe Browsing API key */
+var SH=/^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|is\.gd|cutt\.ly|rb\.gy|ow\.ly|shorturl\.at|tiny\.cc|rebrand\.ly|s\.id|t\.ly)$/,BT=/\.(zip|mov|xyz|top|tk|ml|ga|cf|gq|click|country|work|loan|icu|cyou|buzz|rest|monster|su|cam)$/;
+var OFF={paypal:'paypal.com',google:'google.com',amazon:'amazon.in|amazon.com',sbi:'sbi.co.in|onlinesbi.sbi',hdfc:'hdfcbank.com',icici:'icicibank.com',paytm:'paytm.com',phonepe:'phonepe.com',whatsapp:'whatsapp.com|wa.me',facebook:'facebook.com|fb.com',instagram:'instagram.com',netflix:'netflix.com',apple:'apple.com',microsoft:'microsoft.com',flipkart:'flipkart.com',youtube:'youtube.com'};
+function regDom(h){var p=h.split('.');if(p.length<=2)return h;var l=p.slice(-2).join('.');return /^(co|com|org|net|gov|ac)\.[a-z]{2}$/.test(l)?p.slice(-3).join('.'):l}
+function analyze(t){var R=[],lv=0,s=t.trim(),host='',kind='Text',url='';function f(n,m){R.push(m);if(n>lv)lv=n}
+ if(/^(javascript|data|vbscript|file|intent):/i.test(s)){kind='Code';f(2,'Not a normal website. It can run code or open files on your phone.')}
+ else if(/^upi:\/\//i.test(s)){kind='UPI payment';var q=new URLSearchParams(s.split('?')[1]||'');f(1,'Pay to: '+(q.get('pn')||'unknown')+' ('+(q.get('pa')||'?')+')'+(q.get('am')?' - Amount: Rs '+q.get('am'):''));f(1,'Continue ONLY if you want to SEND money. To receive money you never scan or enter a PIN.')}
+ else if(/^WIFI:/i.test(s)){kind='Wi-Fi';var n=s.match(/S:((?:\\.|[^;])*)/);f(0,'Wi-Fi network: '+(n?n[1]:'?'));if(/T:nopass/i.test(s))f(1,'Open network with no password. Avoid logins on it.')}
+ else if(/^(tel|sms|smsto|mailto|geo|begin:vcard|mecard)/i.test(s)){kind='Action';f(0,'This starts a call, message, email, location or contact. Check before you confirm.')}
+ else{var u=null;try{u=new URL(/^[a-z][a-z0-9+.-]*:/i.test(s)?s:(/^[^\s\/]+\.[a-z]{2,}(\/|$)/i.test(s)?'https://'+s:'x:'))}catch(e){}
+  if(!u||!/^https?:$/.test(u.protocol))f(0,'Plain text. No link inside.');
+  else{kind='Website';host=u.hostname.toLowerCase();url=u.href;var rd=regDom(host);
+   if(u.protocol==='http:')f(1,'Not encrypted (http). Do not enter passwords or card details.');
+   if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.indexOf(':')>-1)f(2,'Uses a raw IP address instead of a name. Common in scams.');
+   if(u.username||u.password)f(2,'Link hides the real site using an @ trick. Very suspicious.');
+   if(/xn--/.test(host)||/[^\x00-\x7f]/.test(host))f(2,'Look-alike letters in the name. It may copy a real site.');
+   if(SH.test(host))f(1,'Short link. The real destination is hidden.');
+   if(BT.test(host))f(1,'This website ending is often used for spam and scams.');
+   if(host.split('.').length>4)f(1,'Too many parts in the address. Common in fake sites.');
+   if(/\.(apk|exe|scr|msi|bat|jar|dmg|vbs|ps1)$/i.test(u.pathname))f(2,'Downloads an app/program file. Do not install unless you fully trust it.');
+   else if(/\.(zip|rar|7z)$/i.test(u.pathname))f(1,'Downloads a compressed file.');
+   Object.keys(OFF).forEach(function(b){if(new RegExp('(^|[.-])'+b+'([.-]|$)').test(host)&&!OFF[b].split('|').some(function(d){return rd===d}))f(2,'Looks like '+b+' but it is NOT the real '+b+' website.')});
+   if(lv<2&&/(login|signin|verify|update|secure|wallet|kyc|otp|password|prize|claim|reward|lottery|refund)/i.test(host+u.pathname))f(1,'Words like login/verify/prize are in the link. Scams use these.');
+   if(u.href.length>250)f(1,'Very long link.');
+   if(!R.length)f(0,'No warning signs in the address.')}}
+ return{lv:lv,kind:kind,host:host,url:url,R:R}}
+var curA=null;
+function paint(a){var C=['#22c55e','#f59e0b','#ef4444'],H=['\u2705 No warning signs','\u26A0\uFE0F Be careful','\u26D4 Dangerous - do not open'],b=$('sv');b.innerHTML='';b.style.cssText='border-radius:12px;padding:10px;margin-bottom:10px;background:'+C[a.lv]+'33;border:2px solid '+C[a.lv];
+ var h=document.createElement('b');h.textContent=H[a.lv];var k=document.createElement('p');k.className='m';k.textContent=a.kind+(a.host?' - '+a.host:'');b.append(h,k);
+ a.R.forEach(function(r){var p=document.createElement('div');p.textContent='\u2022 '+r;p.style.fontSize='.9rem';b.append(p)});
+ var n=document.createElement('p');n.className='m';n.textContent='Quick automatic check. No tool can promise 100% safety.';b.append(n)}
+function showScan(t){var a=analyze(t),w=a.kind==='Website';curA=a;$('scres').style.display='block';$('scr').textContent=t;
+ $('sopen').style.display=w?'inline-block':'none';$('sopen').textContent=a.lv>1?'Open anyway (risky)':'Open link';paint(a);
+ try{$('scres').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+ if(w&&SB_KEY){var u=a.url;fetch('https://safebrowsing.googleapis.com/v4/threatMatches:find?key='+SB_KEY,{method:'POST',body:JSON.stringify({client:{clientId:'qrfun',clientVersion:'1.0'},threatInfo:{threatTypes:['MALWARE','SOCIAL_ENGINEERING','UNWANTED_SOFTWARE','POTENTIALLY_HARMFUL_APPLICATION'],platformTypes:['ANY_PLATFORM'],threatEntryTypes:['URL'],threatEntries:[{url:u}]}})}).then(function(r){return r.json()}).then(function(j){if(curA!==a)return;if(j.matches){a.lv=2;a.R.unshift('Google Safe Browsing lists this site as DANGEROUS!');$('sopen').textContent='Open anyway (risky)'}else a.R.push('Google Safe Browsing: not on the danger list.');paint(a)}).catch(function(){})}}
+function stopCam(){clearInterval(timer);if(stream)stream.getTracks().forEach(function(x){x.stop()});stream=null;$('cv').style.display='none';$('stopc').style.display='none'}
+$('stopc').onclick=stopCam;
+$('sopen').onclick=function(){var t=$('scr').textContent;if(!/^https?:\/\//i.test(t))return;if(curA&&curA.lv>1&&!confirm('This looks DANGEROUS. Open anyway?'))return;window.open(t,'_blank','noopener,noreferrer')};
+$('scopy').onclick=function(){var t=$('scr').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('scopy').textContent='Copied!'})};
+$('cam').onclick=async function(){
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});var v=$('cv');v.srcObject=stream;v.style.display='block';$('stopc').style.display='inline-block';await v.play();
+  timer=setInterval(function(){if(!v.videoWidth)return;var c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;var x=c.getContext('2d');x.drawImage(v,0,0);
+   var r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(r){showScan(r.data);stopCam()}},350)}
+ catch(e){$('scres').style.display='block';$('scr').textContent='Camera is blocked or not found. Allow camera permission, or choose a photo instead.'}};
+$('scf').onchange=function(){var f=this.files[0];if(!f)return;var im=new Image();
+ im.onload=function(){var k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;var x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
+  var r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);r?showScan(r.data):showScan('No QR code found in this photo')};im.src=URL.createObjectURL(f)};
+var GM={insta:['#b5179e','#7209b7','#3a0ca3'],rainbow:['#dc2626','#b45309','#15803d','#1d4ed8','#7e22ce'],ocean:['#0e7490','#1d4ed8','#4338ca'],sunset:['#b45309','#b91c1c','#86198f'],red:['#dc2626','#9f1239']};
+var BR=[[/instagram\.com|instagr\.am/i,'insta'],[/youtu\.?be/i,'youtube'],[/wa\.me|whatsapp/i,'whatsapp'],[/facebook\.com|fb\.com|fb\.me/i,'facebook'],[/t\.me|telegram/i,'telegram'],[/twitter\.com|(^|\/\/)(www\.)?x\.com/i,'x'],[/spotify\.com/i,'spotify']];
+var BM={insta:GM.insta,youtube:['#cc0000','#8b0000'],whatsapp:['#0b7a43','#075e54'],facebook:['#1558c0','#0b3d91'],telegram:['#0b83c4','#0b5f94'],x:['#000000','#333333'],spotify:['#14803a','#0d5c2a']};
+var BC={insta:['#f9ce34','#ee2a7b','#6228d7'],youtube:['#ff4d4d','#cc0000'],whatsapp:['#25d366','#128c7e'],facebook:['#4a9bff','#1877f2'],telegram:['#4cc3ff','#2aabee'],x:['#555555','#111111'],spotify:['#1ed760','#14803a']};
+var GR={red:['#fb7185','#e11d48'],insta:['#f9ce34','#ee2a7b','#6228d7'],rainbow:['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7'],ocean:['#06b6d4','#3b82f6','#6366f1'],sunset:['#f59e0b','#ef4444','#a21caf']};
+function gradFill(x,a,b,c,d,cols,solid){if(!cols)return solid;var g=x.createLinearGradient(a,b,c,d);cols.forEach(function(k,i){g.addColorStop(i/(cols.length-1),k)});return g}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function heart(x,cx,cy,s){x.beginPath();x.moveTo(cx,cy+.45*s);x.bezierCurveTo(cx-.95*s,cy-.1*s,cx-.5*s,cy-.8*s,cx,cy-.3*s);x.bezierCurveTo(cx+.5*s,cy-.8*s,cx+.95*s,cy-.1*s,cx,cy+.45*s);x.closePath()}
+function brandIcon(x,ic,cx,cy,r){var W='#fff';
+ if(ic==='youtube'){x.fillStyle='#ff0000';rr(x,cx-.85*r,cy-.58*r,1.7*r,1.16*r,.3*r);x.fill();x.fillStyle=W;x.beginPath();x.moveTo(cx-.2*r,cy-.3*r);x.lineTo(cx+.38*r,cy);x.lineTo(cx-.2*r,cy+.3*r);x.closePath();x.fill();return}
+ var col={whatsapp:'#25d366',facebook:'#1877f2',telegram:'#2aabee',x:'#000000',spotify:'#1db954'}[ic];x.fillStyle=col;x.beginPath();x.arc(cx,cy,.88*r,0,7);x.fill();
+ x.strokeStyle=W;x.fillStyle=W;x.lineWidth=.1*r;x.textAlign='center';x.textBaseline='middle';
+ if(ic==='whatsapp'){x.beginPath();x.arc(cx,cy-.03*r,.42*r,0,7);x.stroke();x.beginPath();x.moveTo(cx-.36*r,cy+.2*r);x.lineTo(cx-.52*r,cy+.52*r);x.lineTo(cx-.15*r,cy+.38*r);x.closePath();x.fill()}
+ if(ic==='facebook'){x.font='800 '+1.3*r+'px sans-serif';x.fillText('f',cx+.05*r,cy+.12*r)}
+ if(ic==='x'){x.font='800 '+1.0*r+'px sans-serif';x.fillText('X',cx,cy+.04*r)}
+ if(ic==='telegram'){x.beginPath();x.moveTo(cx-.5*r,cy+.02*r);x.lineTo(cx+.5*r,cy-.36*r);x.lineTo(cx+.22*r,cy+.46*r);x.lineTo(cx-.02*r,cy+.18*r);x.closePath();x.fill()}
+ if(ic==='spotify'){for(var i=0;i<3;i++){x.beginPath();x.arc(cx,cy+.3*r,(.28+i*.2)*r,1.2*Math.PI,1.8*Math.PI);x.stroke()}}}
+function icon(x,ic,cx,cy,r){if(ic==='none')return;if(/^(youtube|whatsapp|facebook|telegram|x|spotify)$/.test(ic)){brandIcon(x,ic,cx,cy,r);return}if(ic==='steve'||ic==='photo'||ic==='photoh'){mcIcon(x,ic,cx,cy,r);return}x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+ if(ic==='insta'){x.strokeStyle=gradFill(x,cx-r,cy+r,cx+r,cy-r,GR.insta);x.lineWidth=r*.16;rr(x,cx-.55*r,cy-.55*r,1.1*r,1.1*r,.32*r);x.stroke();x.beginPath();x.arc(cx,cy,.27*r,0,7);x.stroke();x.fillStyle=x.strokeStyle;x.beginPath();x.arc(cx+.36*r,cy-.36*r,.06*r,0,7);x.fill()}
+ if(ic==='heart'){x.fillStyle='#ef4444';heart(x,cx,cy-.05*r,r*1.1);x.fill()}
+ if(ic==='star'){x.fillStyle='#f59e0b';x.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rad=i%2?r*.35:r*.75;x.lineTo(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad)}x.closePath();x.fill()}}
+var phImg=null;
+$('cph').onchange=function(){var f=this.files[0];phImg=null;if(!f)return;var im=new Image();im.onload=function(){phImg=im};im.src=URL.createObjectURL(f)};
+var STV=['hhhhhhhh','hhhhhhhh','hssssssh','swbssbws','ssssssss','sssnnsss','ssmmmmss','sssmmsss'],PAL={h:'#4a2f1b',s:'#c58c67',w:'#ffffff',b:'#4b3fb5',n:'#8d5524',m:'#5a3a22'};
+function drawSteve(x,a,b,S){var u=S/8;for(var i=0;i<8;i++)for(var j=0;j<8;j++){x.fillStyle=PAL[STV[i][j]];x.fillRect(a+j*u,b+i*u,u+.6,u+.6)}}
+function mcIcon(x,ic,cx,cy,r){var S=r*2.3,a=cx-S/2,b=cy-S/2;x.fillStyle='#fff';x.fillRect(a-S*.08,b-S*.08,S*1.16,S*1.16);
+ if(ic==='steve'||!phImg){drawSteve(x,a,b,S)}
+ else{var N=10,t=document.createElement('canvas');t.width=t.height=N;var tx=t.getContext('2d'),sz=Math.min(phImg.width,phImg.height);
+  tx.drawImage(phImg,(phImg.width-sz)/2,(phImg.height-sz)/2,sz,sz,0,0,N,N);
+  var d=tx.getImageData(0,0,N,N);for(var i=0;i<d.data.length;i++){if(i%4<3)d.data[i]=Math.min(255,Math.round(d.data[i]/64)*64)}tx.putImageData(d,0,0);
+  x.imageSmoothingEnabled=false;x.drawImage(t,0,0,N,N,a,b,S,S);
+  if(ic==='photoh'){x.fillStyle=PAL.h;x.fillRect(a,b,S,S*.26);x.fillRect(a,b,S*.12,S*.42);x.fillRect(a+S*.88,b,S*.12,S*.42)}}
+ x.strokeStyle='#2b2b2b';x.lineWidth=S*.04;x.strokeRect(a,b,S,S)}
+function mcFrame(x,W){var u=26,n=Math.ceil(W/u);
+ for(var i=0;i<n;i++)for(var j=0;j<n;j++){x.fillStyle=['#8b5a2b','#7a4e24','#9b6a35'][(i*7+j*13+i*j)%3];x.fillRect(j*u,i*u,u+1,u+1)}
+ for(var j=0;j<n;j++){x.fillStyle=j%2?'#5da83a':'#4b8f2e';x.fillRect(j*u,0,u+1,u*((j*5)%3===0?2:1))}}
+$('cb').onclick=function(){var txt=$('ct').value.trim(),m=$('cm');m.textContent='';
+ if(!txt){m.textContent='Please type something first';return}if(!hasCoin(m))return;
+ var q;try{q=new QRCode(document.createElement('div'),{text:txt,width:8,height:8,correctLevel:QRCode.CorrectLevel.H})}catch(e){m.textContent='This is too long for a QR code. Please shorten it.';return}
+ var md=q._oQRCode,n=md.getModuleCount(),W=520,fr=$('cf').value,dot=$('cd').value,key=$('cg').value,ic=$('ci').value,solid=$('cs1').value,br=null;
+ for(var z=0;z<BR.length;z++)if(BR[z][0].test(txt))br=BR[z][1];
+ var cols,fcols;
+ if(key==='auto'){cols=br?BM[br]:GM.ocean;fcols=br?BC[br]:GR.ocean||['#22d3ee','#6366f1']}
+ else if(key==='solid'){cols=null;fcols=null}
+ else{cols=GM[key];fcols=GR[key]||GR.insta}
+ if(fr==='auto')fr=(br==='insta')?'insta':'round';
+ if(ic==='auto')ic=br||'none';
+ var L={none:440,round:420,circle:370,heart:300,insta:400,mc:400}[fr],ox=(W-L)/2,oy=fr==='heart'?(W-L)/2+16:(W-L)/2,cell=L/n;
+ var c=document.createElement('canvas');c.width=c.height=W;var x=c.getContext('2d');
+ var fc=fr==='insta'?GR.insta:fcols;
+ if(fr==='none'){x.fillStyle='#fff';x.fillRect(0,0,W,W)}
+ else if(fr==='mc'){mcFrame(x,W)}
+ else{x.fillStyle=gradFill(x,0,W,W,0,fc,solid);
+  if(fr==='circle'){x.beginPath();x.arc(W/2,W/2,W/2-4,0,7);x.fill()}
+  else if(fr==='heart'){heart(x,W/2,W/2-14,W*.96);x.fill()}
+  else{rr(x,0,0,W,W,fr==='insta'?120:60);x.fill()}}
+ if(fr!=='none'){x.fillStyle='#fff';rr(x,ox-16,oy-16,L+32,L+32,26);x.fill()}
+ var FS=gradFill(x,ox,oy+L,ox+L,oy,cols,solid);x.fillStyle=FS;
+ for(var r=0;r<n;r++)for(var k=0;k<n;k++){if(!md.isDark(r,k))continue;var a=ox+k*cell,b=oy+r*cell;
+  if(dot==='sq'){x.fillRect(a,b,cell+.4,cell+.4)}
+  else if(dot==='mc'){x.fillRect(a,b,cell+.2,cell+.2);x.fillStyle='rgba(255,255,255,.28)';x.fillRect(a,b,cell,cell*.14);x.fillRect(a,b,cell*.14,cell);x.fillStyle='rgba(0,0,0,.3)';x.fillRect(a,b+cell*.86,cell,cell*.14);x.fillRect(a+cell*.86,b,cell*.14,cell);x.fillStyle=FS}
+  else if(dot==='rd'){x.beginPath();x.arc(a+cell/2,b+cell/2,cell*.48,0,7);x.fill()}
+  else if(dot==='rs'){rr(x,a,b,cell+.2,cell+.2,cell*.32);x.fill()}
+  else{x.beginPath();x.moveTo(a+cell/2,b-.05*cell);x.lineTo(a+cell*1.05,b+cell/2);x.lineTo(a+cell/2,b+cell*1.05);x.lineTo(a-.05*cell,b+cell/2);x.closePath();x.fill()}}
+ icon(x,ic,W/2,oy+L/2,L*.11);
+ $('cout').innerHTML='';c.style.cssText='max-width:100%;border-radius:12px;box-shadow:0 6px 24px #0006';$('cout').append(c);$('cdl').style.display='inline-block';$('cshb').style.display='inline-block';bump();
+ m.textContent='Done! Round or diamond dots can be harder to scan, so test it first.'};
+$('cdl').onclick=function(){var c=$('cout').querySelector('canvas');if(!c)return;var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='custom-qr.png';a.click()};
+var START_COINS=50,AD_COINS=2,AD_SECS=15,AD_GAP=20,AD_DAY=10,ADS_SLOT='',adTi=null,adEnd=0;
+function getCoins(){var v=ls('coin_'+user);return v===''?START_COINS:Math.max(0,+v||0)}
+function setCoins(n){n=Math.max(0,n);sv('coin_'+user,n);$('coins').textContent=n}
+function initCoins(){if(ls('coin_'+user)==='')sv('coin_'+user,START_COINS);$('coins').textContent=getCoins()}
+function hasCoin(m){if(getCoins()>=1)return true;if(m)m.textContent='You need 1 coin. Watch an ad to get '+AD_COINS+' coins.';openAd();return false}
+function adClient(){var m=document.querySelector('meta[name=google-adsense-account]'),c=m?m.content:'';return /^ca-pub-\d+$/.test(c)?c:''}
+function loadAd(el){var c=adClient();if(!c||!ADS_SLOT)return;el.innerHTML='';el.style.display='flex';var i=document.createElement('ins');i.className='adsbygoogle';i.style.display='block';i.dataset.adClient=c;i.dataset.adSlot=ADS_SLOT;i.dataset.adFormat='auto';i.dataset.fullWidthResponsive='true';el.append(i);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+(function(){var c=adClient();if(!c)return;var e=document.createElement('script');e.async=true;e.crossOrigin='anonymous';e.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+c;document.head.append(e)})();
+function openAd(){var d=ls('adday_'+user).split('|'),td=new Date().toDateString(),cnt=d[0]===td?+d[1]||0:0,w=Math.ceil(((+ls('adlast_'+user)||0)+AD_GAP*1000-Date.now())/1000),t=$('adt'),c=$('adc');
+ $('adm').style.display='block';c.disabled=true;clearInterval(adTi);
+ if(cnt>=AD_DAY){t.textContent='Daily limit reached ('+AD_DAY+' ads). Come back tomorrow.';return}
+ if(w>0){t.textContent='Please wait '+w+' seconds and try again.';return}
+ $('adbox').textContent='Ad loads here';loadAd($('adbox'));adEnd=Date.now()+AD_SECS*1000;
+ function tk(){var l=Math.ceil((adEnd-Date.now())/1000);if(l>0)t.textContent='Please wait '+l+'s...';else{clearInterval(adTi);t.textContent='Thanks! Tap Claim.';c.disabled=false}}tk();adTi=setInterval(tk,500)}
+function closeAd(){clearInterval(adTi);$('adm').style.display='none'}
+$('wad').onclick=openAd;$('adx').onclick=closeAd;
+$('adc').onclick=function(){if(Date.now()<adEnd)return;this.disabled=true;var td=new Date().toDateString(),d=ls('adday_'+user).split('|'),c=d[0]===td?+d[1]||0:0;sv('adday_'+user,td+'|'+(c+1));sv('adlast_'+user,Date.now());setCoins(getCoins()+AD_COINS);$('adt').textContent='+'+AD_COINS+' coins added!';setTimeout(closeAd,700)};
+var gb=$('gb'),star=$('star'),G={on:false,cd:false,score:0,combo:0,end:0,kind:'n',spd:800,base:800,gen:0},TL=20000;
+function gMsg(t,show){$('gm').textContent=t;$('gov').style.display=show?'flex':'none'}
+function bestKey(){return 'best_'+user+'_'+$('df').value}
+function gpop(x,col){var e=document.createElement('div');e.className='pp';e.textContent=x;e.style.color=col;e.style.left=star.style.left;e.style.top=star.style.top;gb.append(e);setTimeout(function(){e.remove()},650)}
+function gmove(){if(!G.on)return;var r=Math.random();G.kind=r<.1?'g':r<.2?'b':r<.27?'t':'n';star.textContent={g:'\uD83C\uDF1F',b:'\uD83D\uDCA3',t:'\u23F1',n:'\u2B50'}[G.kind];
+ star.style.left=Math.random()*Math.max(0,gb.clientWidth-48)+'px';star.style.top=Math.random()*Math.max(0,gb.clientHeight-48)+'px';
+ star.style.display='block';star.classList.remove('in');void star.offsetWidth;star.classList.add('in');
+ var id=++G.gen;clearTimeout(G.mv);G.mv=setTimeout(function(){if(!G.on||id!==G.gen)return;if(G.kind==='n'||G.kind==='g'){G.combo=0;$('cb2').textContent=0}gmove()},G.spd)}
+function gtick(){if(!G.on)return;var l=G.end-performance.now();if(l<=0){gend();return}$('tm').textContent=Math.ceil(l/1000);$('tbi').style.width=Math.min(100,l/TL*100)+'%';G.raf=requestAnimationFrame(gtick)}
+function gend(){G.on=false;G.cd=false;cancelAnimationFrame(G.raf);clearTimeout(G.mv);G.gen++;star.style.display='none';$('tm').textContent=0;$('tbi').style.width='0';
+ var k=bestKey(),b=+ls(k)||0,nb=G.score>b;if(nb){sv(k,G.score);b=G.score}renderStats();$('best').textContent=b;
+ $('start').style.display='';$('start').textContent='\u25B6 Play again';gMsg((G.score>=60?'Legend! ':G.score>=35?'Great job! ':G.score>=15?'Nice! ':'Keep trying! ')+'Score: '+G.score+(nb?' - New best!':''),true)}
+function stopGame(){stopSnake();var was=G.on||G.cd;G.on=false;G.cd=false;cancelAnimationFrame(G.raf);clearTimeout(G.mv);clearTimeout(G.cdt);G.gen++;star.style.display='none';if(was){$('start').style.display='';$('start').textContent='\u25B6 Start';gMsg('Game paused. Tap Start.',true)}}
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopGame()});
+$('df').onchange=function(){$('best').textContent=+ls(bestKey())||0};
+$('start').onclick=function(){if(G.on||G.cd)return;G.score=0;G.combo=0;G.base=G.spd=+$('df').value;G.cd=true;$('sc').textContent=0;$('cb2').textContent=0;$('tm').textContent=20;$('tbi').style.width='100%';$('best').textContent=+ls(bestKey())||0;$('start').style.display='none';
+ var n=3;(function cd(){if(!G.cd)return;if(n>0){gMsg(String(n--),true);G.cdt=setTimeout(cd,600)}else{gMsg('',false);G.cd=false;G.on=true;G.end=performance.now()+TL;gmove();gtick()}})()};
+star.onpointerdown=function(e){e.preventDefault();if(!G.on)return;var k=G.kind,p,col='#fff';
+ if(k==='b'){G.score=Math.max(0,G.score-3);G.combo=0;p='-3';col='#f87171';gb.style.borderColor='#ef4444';setTimeout(function(){gb.style.borderColor=''},250);if(navigator.vibrate)navigator.vibrate(80)}
+ else if(k==='t'){G.end+=3000;p='+3s';col='#67e8f9'}
+ else{var n=k==='g'?5:1;G.combo++;if(G.combo%5===0)n+=2;G.score+=n;p='+'+n;col=k==='g'?'#fbbf24':'#fff'}
+ gpop(p,col);$('sc').textContent=G.score;$('cb2').textContent=G.combo;G.spd=Math.max(350,G.base-Math.floor(G.score/10)*40);star.style.display='none';gmove()};
+$('gst').onclick=function(){user='guest';sv('user',user);enter()};
+$('if').onchange=function(){var f=this.files[0],p=$('ipv');if(!f){p.style.display='none';return}p.src=URL.createObjectURL(f);p.style.display='block';$('is').textContent=f.name+' ('+(f.size/1048576).toFixed(1)+' MB)'};
+$('vf').onchange=function(){var f=this.files[0];$('vs').textContent=f?f.name+' ('+(f.size/1048576).toFixed(1)+' MB)':''};
+[['Classic','#000000','#ffffff'],['Purple','#5b21b6','#f5f3ff'],['Ocean','#0c4a6e','#e0f2fe'],['Fire','#b91c1c','#fef3c7'],['Forest','#14532d','#dcfce7']].forEach(function(t){var b=document.createElement('button');b.className='s';b.textContent=t[0];b.style.cssText='padding:6px 10px;font-size:.85rem;margin:4px 6px 0 0';b.onclick=function(){$('c1').value=t[1];$('c2').value=t[2]};$('pre').append(b)});
+function gsw(n){stopGame();['star','mem','snk'].forEach(function(x){$('g-'+x).style.display=x===n?'block':'none'});document.querySelectorAll('#gsw button').forEach(function(b){b.className=b.dataset.g===n?'':'s'})}
+document.querySelectorAll('#gsw button').forEach(function(b){b.onclick=function(){gsw(b.dataset.g)}});
+var MQ=null;
+function mnew(){var e=['\uD83E\uDD8A','\uD83D\uDC3C','\uD83D\uDC38','\uD83E\uDD84','\uD83C\uDF55','\uD83D\uDE80','\uD83C\uDF88','\uD83C\uDF69'],a=e.concat(e).sort(function(){return Math.random()-.5}),g=$('mg');g.innerHTML='';MQ={o:null,lock:false,m:0,p:0};$('mm').textContent=0;$('mp').textContent=0;$('mb2').textContent=ls('mbest_'+user)||'-';
+ a.forEach(function(v){var b=document.createElement('button');b.textContent='?';b.onclick=function(){if(MQ.lock||b.className)return;b.className='f';b.textContent=v;b.dataset.v=v;if(!MQ.o){MQ.o=b;return}var x=MQ.o;MQ.o=null;MQ.m++;$('mm').textContent=MQ.m;
+  if(x.dataset.v===v){x.className=b.className='d';MQ.p++;$('mp').textContent=MQ.p;if(MQ.p===8){var bs=+ls('mbest_'+user)||999;if(MQ.m<bs){sv('mbest_'+user,MQ.m);$('mb2').textContent=MQ.m}}}
+  else{MQ.lock=true;setTimeout(function(){x.className=b.className='';x.textContent=b.textContent='?';MQ.lock=false},700)}};g.append(b)})}
+$('mnew').onclick=mnew;mnew();
+var SN=null;
+function stopSnake(){if(SN){clearInterval(SN.t);SN.on=false}}
+function snDraw(){var x=$('snc').getContext('2d');x.fillStyle='#1e1b4b';x.fillRect(0,0,300,300);x.font='18px serif';x.textBaseline='top';x.fillText('\uD83C\uDF4E',SN.f[0]*20,SN.f[1]*20+1);SN.s.forEach(function(p,i){x.fillStyle=i?'#a78bfa':'#f59e0b';x.fillRect(p[0]*20+1,p[1]*20+1,18,18)})}
+function snHit(h){return SN.s.some(function(p){return p[0]===h[0]&&p[1]===h[1]})}
+function snStep(){var h=[SN.s[0][0]+SN.n[0],SN.s[0][1]+SN.n[1]];SN.d=SN.n;
+ if(h[0]<0||h[1]<0||h[0]>14||h[1]>14||snHit(h)){stopSnake();var b=+ls('snbest_'+user)||0;if(SN.sc>b){sv('snbest_'+user,SN.sc);$('snb').textContent=SN.sc}$('snm').textContent='Game over! Score: '+SN.sc;return}
+ SN.s.unshift(h);if(h[0]===SN.f[0]&&h[1]===SN.f[1]){SN.sc++;$('sns').textContent=SN.sc;do{SN.f=[Math.random()*15|0,Math.random()*15|0]}while(snHit(SN.f))}else SN.s.pop();snDraw()}
+function snStart(){stopSnake();SN={s:[[7,7],[6,7],[5,7]],d:[1,0],n:[1,0],f:[10,7],sc:0,on:true};$('sns').textContent=0;$('snb').textContent=ls('snbest_'+user)||0;$('snm').textContent='';SN.t=setInterval(snStep,140);snDraw()}
+function snDir(a,b){if(!SN||!SN.on)return;if(a===-SN.d[0]&&b===-SN.d[1])return;SN.n=[a,b]}
+$('snst').onclick=snStart;
+document.querySelectorAll('.sd button').forEach(function(b){b.onpointerdown=function(e){e.preventDefault();var d=b.dataset.d.split(',');snDir(+d[0],+d[1])}});
+var sx=0,sy=0,sc=$('snc');sc.ontouchstart=function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY};
+sc.ontouchend=function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;Math.abs(dx)>Math.abs(dy)?snDir(dx>0?1:-1,0):snDir(0,dy>0?1:-1)};
+document.addEventListener('keydown',function(e){var m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m&&SN&&SN.on){e.preventDefault();snDir(m[0],m[1])}});
+user=ls('user');if(OK.test(user))enter();else user='';
+</script></body></html>
