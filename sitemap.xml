@@ -1,1 +1,55 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://qr.oraxmc.fun/</loc></url><url><loc>https://qr.oraxmc.fun/about.html</loc></url><url><loc>https://qr.oraxmc.fun/guides.html</loc></url><url><loc>https://qr.oraxmc.fun/privacy.html</loc></url><url><loc>https://qr.oraxmc.fun/terms.html</loc></url><url><loc>https://qr.oraxmc.fun/contact.html</loc></url><url><loc>https://qr.oraxmc.fun/what-is-a-qr-code.html</loc></url><url><loc>https://qr.oraxmc.fun/static-vs-dynamic-qr.html</loc></url><url><loc>https://qr.oraxmc.fun/whatsapp-qr-code.html</loc></url><url><loc>https://qr.oraxmc.fun/qr-code-scams.html</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+       <loc>https://qr.oraxmc.fun/</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>1.0000</priority>
+  </url>
+  <url>
+       <loc>https://qr.oraxmc.fun/about.html</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://qr.oraxmc.fun/guides.html</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://qr.oraxmc.fun/privacy.html</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://qr.oraxmc.fun/terms.html</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://qr.oraxmc.fun/contact.html</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://qr.oraxmc.fun/what-is-a-qr-code.html</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://qr.oraxmc.fun/static-vs-dynamic-qr.html</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://qr.oraxmc.fun/whatsapp-qr-code.html</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://qr.oraxmc.fun/qr-code-scams.html</loc>
+       <lastmod>2026-12-06T17:15:31+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+</urlset>
